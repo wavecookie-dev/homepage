@@ -1,0 +1,71 @@
+/* ===== Design tokens: 색상/폰트/여백은 여기서만 수정 ===== */
+:root{
+  --bg:#101010; --text:#F5F5F5; --text-2:#A0A0A0; --text-3:#737373; --border:#292929; --hover:#FFFFFF;
+  --font-en:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --font-ko:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --gutter:clamp(20px,5vw,72px);
+  --ease:cubic-bezier(.2,.6,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);
+  font-family:var(--font-en),var(--font-ko);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
+:lang(ko),.ko{font-family:var(--font-ko),var(--font-en)}
+h1,h2,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none;transition:color .25s var(--ease),border-color .25s var(--ease)}
+a:hover{color:var(--hover)}
+:focus-visible{outline:2px solid var(--hover);outline-offset:4px;border-radius:2px}
+
+.shell{width:100%;max-width:1440px;margin:0 auto;padding-inline:var(--gutter)}
+
+/* Header */
+.site-header .shell{display:flex;align-items:center;justify-content:space-between;min-height:72px}
+.wordmark{font-weight:600;font-size:15px;letter-spacing:.04em;padding:12px 0}
+.nav-link{font-size:15px;color:var(--text-2);padding:12px 0;min-height:44px;display:inline-flex;align-items:center}
+
+/* Main (home) */
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(32px,8vh,96px)}
+.eyebrow{font-size:clamp(11px,1.1vw,13px);letter-spacing:.16em;color:var(--text-2);margin-bottom:clamp(20px,4vh,40px)}
+.slogan{font-size:clamp(44px,min(9.5vw,16vh),136px);line-height:1.02;letter-spacing:-.045em;font-weight:600}
+.slogan span{display:block}
+.intro{margin-top:clamp(24px,5vh,48px);font-size:clamp(16px,1.5vw,19px);line-height:1.85;color:var(--text-2);max-width:34em}
+.cta{display:inline-flex;align-items:center;gap:.5em;margin-top:clamp(24px,4.5vh,44px);min-height:44px;font-size:clamp(16px,1.4vw,18px);
+  padding-bottom:2px;border-bottom:1px solid var(--border);align-self:flex-start}
+.cta:hover{border-color:var(--hover)}
+.arrow{display:inline-block;transition:transform .3s var(--ease)}
+.cta:hover .arrow,.cta:focus-visible .arrow{transform:translate(3px,-3px)}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--border)}
+.site-footer .shell{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;padding-block:32px}
+.foot-meta{display:grid;gap:2px;font-size:14px;color:var(--text-2)}
+.foot-meta strong{color:var(--text);font-weight:600;letter-spacing:.04em}
+.foot-meta small{font-size:13px;color:var(--text-3);margin-top:8px}
+.foot-links{display:flex;gap:28px;font-size:14px;color:var(--text-2)}
+.foot-links a,.foot-meta a{display:inline-flex;align-items:center;min-height:44px}
+.foot-meta a{min-height:28px}
+
+/* Sub pages */
+.page{flex:1;padding-block:clamp(40px,10vh,120px)}
+.page-inner{max-width:720px}
+.page h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.04em;font-weight:600}
+.page .lead{margin-top:24px;font-size:clamp(16px,1.5vw,18px);line-height:1.85;color:var(--text-2)}
+.block{margin-top:40px;padding-top:24px;border-top:1px solid var(--border)}
+.block h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.block p{margin-top:8px;color:var(--text-2);line-height:1.85}
+.placeholder{color:var(--text-3)}
+.back{margin-top:48px;display:inline-flex;min-height:44px;align-items:center;color:var(--text-2)}
+
+/* Fade-in (CSS only: JS 없이도 동작) */
+.fade{animation:fade .9s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+@media (max-width:640px){
+  .br-d{display:none}
+  .site-footer .shell{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  .fade{animation:none}
+  *{transition:none!important}
+}

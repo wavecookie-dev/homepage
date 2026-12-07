@@ -1,0 +1,16 @@
+# 운영체제 임시 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE 설정
+.vscode/
+.idea/
+
+# 환경변수 및 민감 정보
+.env
+.env.*
+!.env.example
+
+# 로그 파일
+*.log
